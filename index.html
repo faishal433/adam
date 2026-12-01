@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=59a8d143-ea63-409b-99e7-63bdc20fb5e8
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipmora</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<main class="app-container">
+
+    <!-- MAIN MENU -->
+    <section id="menu-screen" class="screen menu-screen">
+
+        <div class="brand">
+            <span class="brand-icon">🧠</span>
+            <span>FLIPMORA</span>
+        </div>
+
+        <div class="hero">
+            <span class="eyebrow">A LITTLE GAME FOR YOUR BRAIN</span>
+
+            <h1>
+                Flipmora<br>
+                <span>Match!</span>
+            </h1>
+
+            <p>Find matching pairs and test your memory!</p>
+
+            <div class="emoji-decoration">
+                🐶 🐱 🐸 🦊 🐼
+            </div>
+        </div>
+
+        <div class="level-panel">
+
+            <h2>Choose Your Level</h2>
+            <p>Select your challenge to begin.</p>
+
+            <div class="level-options">
+
+                <button type="button" class="level-card active" data-level="easy">
+                    <span class="level-icon">🌱</span>
+                    <strong>Easy</strong>
+                    <small>12 Cards</small>
+                </button>
+
+                <button type="button" class="level-card" data-level="medium">
+                    <span class="level-icon">⚡</span>
+                    <strong>Medium</strong>
+                    <small>20 Cards</small>
+                </button>
+
+                <button type="button" class="level-card" data-level="hard">
+                    <span class="level-icon">🔥</span>
+                    <strong>Hard</strong>
+                    <small>30 Cards</small>
+                </button>
+
+            </div>
+
+            <button type="button" id="start-btn" class="start-btn">
+                Start Game →
+            </button>
+
+        </div>
+
+        <div class="menu-actions">
+            <button type="button" id="open-leaderboard" class="menu-leaderboard-btn">
+                🏆 Leaderboard
+            </button>
+            <button type="button" id="open-settings" class="menu-settings-btn">
+                ⚙️ Settings
+            </button>
+        </div>
+
+        <footer>MADE FOR CURIOUS MINDS ✨</footer>
+
+    </section>
+
+
+    <!-- GAME SCREEN -->
+    <section id="game-screen" class="screen game-screen hidden">
+
+        <header class="game-header">
+
+            <button type="button" id="back-btn" class="back-btn">
+                ← Menu
+            </button>
+
+            <div class="game-brand">
+                🧠 Flipmora
+            </div>
+
+            <span id="current-level" class="level-badge">
+                EASY
+            </span>
+
+        </header>
+
+        <div class="game-heading">
+            <h1>Find the Pairs!</h1>
+            <p>Match all the emoji cards to win.</p>
+        </div>
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <span>🎯 Moves</span>
+                <strong id="moves">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>⏱️ Time</span>
+                <strong id="timer">00:00</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>🏆 Pairs</span>
+                <strong id="pairs">0</strong>
+            </div>
+
+        </div>
+
+        <div id="game-board" class="game-board"></div>
+
+        <button type="button" id="restart-btn" class="restart-btn">
+            ↻ Restart Game
+        </button>
+
+    </section>
+
+
+    <!-- VICTORY SCREEN -->
+    <section id="victory-screen" class="screen victory-screen hidden">
+
+        <div class="victory-container">
+
+            <div class="victory-animation">
+                <div class="victory-sparkles" aria-hidden="true">
+                    <span>✦</span>
+                    <span>✧</span>
+                    <span>✦</span>
+                    <span>✧</span>
+                </div>
+                <div class="victory-trophy" aria-hidden="true">🏆</div>
+            </div>
+
+            <h1>YOU WIN!</h1>
+
+            <p>Congratulations! All pairs matched!</p>
+
+            <div class="victory-stats">
+
+                <div class="victory-stat">
+                    <span>DIFFICULTY</span>
+                    <strong id="victory-difficulty">EASY</strong>
+                </div>
+
+                <div class="victory-stat">
+                    <span>TIME</span>
+                    <strong id="victory-time">00:00</strong>
+                </div>
+
+                <div class="victory-stat">
+                    <span>MOVES</span>
+                    <strong id="victory-moves">0</strong>
+                </div>
+
+            </div>
+
+            <div class="save-score-box">
+
+                <label for="player-name">
+                    Enter your player name
+                </label>
+
+                <input
+                    type="text"
+                    id="player-name"
+                    maxlength="20"
+                    placeholder="Your name"
+                    autocomplete="off"
+                >
+
+                <button type="button" id="save-score-button">
+                    Save Score
+                </button>
+
+                <p id="save-score-message"></p>
+
+            </div>
+
+            <button type="button" id="play-again-button">
+                Play Again
+            </button>
+
+            <button type="button" id="victory-menu-button">
+                Back to Menu
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- LEADERBOARD SCREEN -->
+    <section id="leaderboard-screen" class="screen leaderboard-screen hidden">
+
+        <div class="leaderboard-container">
+
+            <button type="button" id="leaderboard-back" class="back-btn">
+                ← Back to Menu
+            </button>
+
+            <h1>🏆 Leaderboard</h1>
+
+            <p>Compete with players around the world!</p>
+
+            <div class="leaderboard-tabs">
+
+                <button type="button" class="leaderboard-tab active" data-level="easy">
+                    Easy
+                </button>
+
+                <button type="button" class="leaderboard-tab" data-level="medium">
+                    Medium
+                </button>
+
+                <button type="button" class="leaderboard-tab" data-level="hard">
+                    Hard
+                </button>
+
+            </div>
+
+            <div class="leaderboard-table">
+
+                <div class="leaderboard-header">
+                    <span>Rank</span>
+                    <span>Player</span>
+                    <span>Time</span>
+                    <span>Moves</span>
+                </div>
+
+                <div id="leaderboard-list">
+                    <p class="leaderboard-message">
+                        Loading leaderboard...
+                    </p>
+                </div>
+
+            </div>
+
+            <button type="button" id="refresh-leaderboard">
+                ↻ Refresh
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="settings-modal hidden" aria-hidden="true">
+        <div class="settings-box" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+            <div class="settings-header">
+                <h2 id="settings-title">Settings</h2>
+                <button type="button" id="close-settings" class="close-settings" aria-label="Close settings">✕</button>
+            </div>
+
+            <div class="settings-content">
+                <h3>Choose Theme</h3>
+                <p>Select your favorite color theme.</p>
+
+                <div class="theme-options">
+                    <button type="button" class="theme-option" data-theme="cream">
+                        <span class="theme-preview cream-preview"></span>
+                        <span>Cream Original</span>
+                    </button>
+                    <button type="button" class="theme-option" data-theme="mint">
+                        <span class="theme-preview mint-preview"></span>
+                        <span>Mint Fresh</span>
+                    </button>
+                    <button type="button" class="theme-option" data-theme="lavender">
+                        <span class="theme-preview lavender-preview"></span>
+                        <span>Lavender Dream</span>
+                    </button>
+                    <button type="button" class="theme-option" data-theme="ocean">
+                        <span class="theme-preview ocean-preview"></span>
+                        <span>Ocean Blue</span>
+                    </button>
+                </div>
+
+                <div class="sound-settings">
+                    <h3>Sound Settings</h3>
+                    <p>Customize your game audio.</p>
+
+                    <div class="sound-setting-item">
+                        <div>
+                            <strong>Sound Effects</strong>
+                            <small>Card clicks and matches</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="sfx-toggle" checked>
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="sound-setting-item">
+                        <div>
+                            <strong>Victory Sound</strong>
+                            <small>Sound when you win</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="victory-sound-toggle" checked>
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="sound-setting-item">
+                        <div>
+                            <strong>Background Music</strong>
+                            <small>Music while playing</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="music-toggle">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+
+<!-- SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- GAME JAVASCRIPT -->
+<script src="./style.js"></script>
+
+</body>
+</html>
